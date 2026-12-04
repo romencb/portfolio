@@ -1,868 +1,785 @@
 <!DOCTYPE html>
-<html lang="fr" class="scroll-smooth">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Romén Casares Bello — Portfolio Science des Données</title>
-    <meta name="description" content="Portfolio de Romén Casares Bello, étudiant en BUT Science des Données à l'Université de Perpignan (IUT de Carcassonne), à la recherche d'un stage curriculaire pour 2026-2027.">
-
-    <!-- Tailwind CSS (utilisé uniquement pour la grille responsive et les espacements) -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        serif: ['"Times New Roman"', 'Times', 'serif'],
-                        sans: ['"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif'],
-                    },
-                    colors: {
-                        paper: '#FAF9F5',
-                        ink: '#1A1A1A',
-                        muted: '#555555',
-                        rule: '#D8D6CE',
-                        navy: '#1B3A5C',
-                    },
-                    maxWidth: {
-                        editorial: '960px',
-                    }
-                }
-            }
-        }
-    </script>
-
+    <meta name="description" content="Portfolio de Romén Casares Bello, étudiant en 2e année de BUT Science des Données à l'Université de Perpignan (IUT de Carcassonne), à la recherche d'un stage à partir de mai 2027.">
     <style>
+        /* ==================== VARIABLES & BASE ==================== */
+        :root {
+            --paper: #FAF9F5;
+            --ink: #1C1C1C;
+            --muted: #555555;
+            --rule: #DCD9D0;
+            --navy: #1B3A5C;
+            --font-serif: "Times New Roman", Times, serif;
+            --font-sans: Helvetica, Arial, sans-serif;
+            --max-width: 960px;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            background-color: #FAF9F5;
-            color: #1A1A1A;
-            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            margin: 0;
+            background-color: var(--paper);
+            color: var(--ink);
+            font-family: var(--font-sans);
+            font-size: 15px;
+            line-height: 1.65;
             -webkit-font-smoothing: antialiased;
         }
-        .editorial-link {
-            color: #1B3A5C;
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-serif);
+            color: var(--ink);
+            margin: 0;
+            font-weight: 700;
+        }
+
+        p {
+            margin: 0;
+        }
+
+        a {
+            color: var(--navy);
             text-decoration: underline;
-            text-decoration-color: #B8C4D0;
+            text-decoration-color: #B4C0CC;
             text-underline-offset: 3px;
             text-decoration-thickness: 1px;
         }
-        .editorial-link:hover {
-            text-decoration-color: #1B3A5C;
+
+        a:hover, a:focus-visible {
+            text-decoration-color: var(--navy);
+        }
+
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ==================== NAVIGATION ==================== */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background-color: var(--paper);
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .header-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px 24px;
+            padding: 16px 0;
+        }
+
+        .site-brand {
+            font-family: var(--font-serif);
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--ink);
+            text-decoration: none;
+        }
+
+        .site-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 20px;
+            font-size: 14px;
+        }
+
+        .site-nav a {
+            color: var(--muted);
+            text-decoration: none;
+        }
+
+        .site-nav a:hover, .site-nav a:focus-visible {
+            color: var(--navy);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        /* ==================== EN-TÊTE ==================== */
+        .intro {
+            padding: 56px 0 48px;
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .intro-kicker {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--muted);
+            margin-bottom: 10px;
+        }
+
+        .intro h1 {
+            font-size: clamp(32px, 5vw, 46px);
+            line-height: 1.12;
+            letter-spacing: -0.01em;
+        }
+
+        .intro-subtitle {
+            margin-top: 12px;
+            font-size: 18px;
+            color: var(--navy);
+        }
+
+        .intro-actions {
+            margin-top: 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px 24px;
+            font-size: 14px;
+        }
+
+        .btn-editorial {
+            display: inline-block;
+            padding: 8px 16px;
+            border: 1px solid var(--navy);
+            color: var(--navy);
+            text-decoration: none;
+            background-color: transparent;
+            font-family: var(--font-sans);
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .btn-editorial:hover, .btn-editorial:focus-visible {
+            background-color: var(--navy);
+            color: var(--paper);
+            text-decoration: none;
+        }
+
+        .meta-bar {
+            margin-top: 28px;
+            padding-top: 16px;
+            border-top: 1px solid var(--rule);
+            font-size: 13px;
+            color: var(--muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 18px;
+        }
+
+        /* ==================== SECTIONS ÉDITORIALES ==================== */
+        .editorial-section {
+            padding: 48px 0;
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .editorial-grid {
+            display: grid;
+            grid-template-columns: 210px 1fr;
+            gap: 20px 44px;
+            align-items: start;
+        }
+
+        .section-label h2 {
+            font-size: 18px;
+            line-height: 1.3;
+        }
+
+        .section-note {
+            margin-top: 8px;
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .subsection {
+            margin-top: 32px;
+        }
+
+        .subsection:first-child {
+            margin-top: 0;
+        }
+
+        .subsection h3 {
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        /* ==================== LISTES & TABLEAUX ==================== */
+        .kv-list {
+            margin: 0;
+            border-top: 1px solid var(--rule);
+        }
+
+        .kv-row {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 6px 20px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .kv-row dt {
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .kv-row dd {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        .plain-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            border-top: 1px solid var(--rule);
+        }
+
+        .plain-list li {
+            padding: 11px 0;
+            border-bottom: 1px solid var(--rule);
+            color: var(--muted);
+        }
+
+        .doc-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 8px 16px;
+        }
+
+        .doc-title {
+            color: var(--ink);
+        }
+
+        /* ==================== ONGLETS PROJETS ==================== */
+        .project-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            border-bottom: 1px solid var(--rule);
+            margin-bottom: 24px;
+            gap: 0 24px;
+        }
+
+        .project-tab {
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            padding: 10px 0;
+            margin-bottom: -1px;
+            font-family: var(--font-sans);
+            font-size: 14px;
+            color: var(--muted);
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .project-tab:hover {
+            color: var(--ink);
+        }
+
+        .project-tab[aria-selected="true"] {
+            color: var(--navy);
+            font-weight: 700;
+            border-bottom-color: var(--navy);
+        }
+
+        .project-panel[hidden] {
+            display: none;
+        }
+
+        .project-meta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 6px 16px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--muted);
+        }
+
+        .project-meta-tag {
+            color: var(--navy);
+            font-weight: 700;
+        }
+
+        .project-title {
+            margin-top: 8px;
+            font-size: 23px;
+            line-height: 1.25;
+        }
+
+        .project-tools {
+            margin-top: 6px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .project-details {
+            margin: 20px 0 0;
+            border-top: 1px solid var(--rule);
+        }
+
+        .project-details .kv-row {
+            grid-template-columns: 165px 1fr;
+        }
+
+        .project-link {
+            margin-top: 18px;
+            font-size: 14px;
+        }
+
+        /* ==================== BOUTON COPIE & PIED DE PAGE ==================== */
+        .text-btn {
+            background: none;
+            border: none;
+            padding: 0;
+            font-family: var(--font-sans);
+            font-size: 13px;
+            color: var(--muted);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+            cursor: pointer;
+        }
+
+        .text-btn:hover {
+            color: var(--navy);
+        }
+
+        .copy-feedback {
+            font-size: 13px;
+            color: var(--navy);
+            margin-left: 8px;
+        }
+
+        .site-footer {
+            padding: 36px 0 44px;
+            font-size: 14px;
+        }
+
+        .footer-bottom {
+            margin-top: 28px;
+            padding-top: 18px;
+            border-top: 1px solid var(--rule);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px 16px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 760px) {
+            .editorial-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .kv-row,
+            .project-details .kv-row {
+                grid-template-columns: 1fr;
+                gap: 4px;
+            }
+
+            .intro {
+                padding: 40px 0 36px;
+            }
+
+            .editorial-section {
+                padding: 36px 0;
+            }
         }
     </style>
 </head>
-<body class="font-sans text-ink bg-paper leading-relaxed">
+<body>
 
     <!-- ==================== NAVIGATION ==================== -->
-    <header class="sticky top-0 z-30 bg-paper border-b border-rule">
-        <div class="max-w-editorial mx-auto px-5 sm:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <a href="#top" class="font-serif font-bold text-lg text-ink tracking-tight">
-                Romén Casares Bello
-            </a>
-            <nav aria-label="Navigation principale" class="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm text-muted">
-                <a href="#a-propos" class="hover:text-navy">À propos</a>
-                <a href="#competences" class="hover:text-navy">Compétences</a>
-                <a href="#projets" class="hover:text-navy">Projets</a>
-                <a href="#parcours" class="hover:text-navy">Parcours</a>
-                <a href="#documents" class="hover:text-navy">Documents</a>
-                <a href="#contact" class="hover:text-navy">Contact</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#top" class="site-brand">Romén Casares Bello</a>
+            <nav class="site-nav" aria-label="Navigation principale">
+                <a href="#qui-suis-je">Qui suis-je</a>
+                <a href="#competences">Compétences</a>
+                <a href="#projets">Projets</a>
+                <a href="#parcours">Parcours</a>
+                <a href="#documents">Documents</a>
+                <a href="#passions">Passions</a>
+                <a href="#contact">Contact</a>
             </nav>
         </div>
     </header>
 
-    <main id="top" class="max-w-editorial mx-auto px-5 sm:px-8">
+    <main id="top" class="container">
 
-        <!-- ==================== EN-TÊTE TYPOGRAPHIQUE ==================== -->
-        <section class="py-14 sm:py-20 border-b border-rule">
-            <p class="text-xs uppercase tracking-widest text-muted mb-3">
-                Portfolio 2026-2027
+        <!-- ==================== EN-TÊTE ==================== -->
+        <section class="intro">
+            <p class="intro-kicker">Portfolio 2026–2027</p>
+            <h1>Romén Casares Bello</h1>
+            <p class="intro-subtitle">
+                Étudiant en 2e année de BUT Science des Données — Université de Perpignan (IUT de Carcassonne)
             </p>
-            <h1 class="font-serif text-4xl sm:text-5xl font-bold text-ink tracking-tight leading-tight">
-                Romén Casares Bello
-            </h1>
-            <p class="mt-3 text-lg sm:text-xl text-navy font-normal">
-                Étudiant en 2e année de BUT Science des Données — Recherche de stage en analyse de données (mai 2027)
+            <p style="margin-top: 10px; color: var(--muted);">
+                Recherche un stage en analyse de données / data science à partir de mai 2027 (convention avec l'Université de Perpignan).
             </p>
-            <p class="mt-4 text-sm text-muted border-t border-rule pt-4">
-                Université de Perpignan · Carcassonne / Perpignan &amp; Tenerife · Disponibilité: à partir de mai 2027 (stage conventionné)
-            </p>
+
+            <div class="intro-actions">
+                <a href="./CV_2026-12-04_Rom%C3%A9n_Casares%20Bello.pdf" target="_blank" rel="noopener" class="btn-editorial">
+                    Télécharger le CV (PDF)
+                </a>
+                <a href="#projets">Consulter mes projets</a>
+            </div>
+
+            <div class="meta-bar">
+                <span>Disponibilité: à partir de mai 2027</span>
+                <span>Localisation: France (études) / Tenerife, Espagne</span>
+                <span>E-mail: <a href="mailto:romencb@gmail.com">romencb@gmail.com</a></span>
+                <span>Téléphone: 623 06 11 46</span>
+                <span>LinkedIn: Romen Casares Bello</span>
+            </div>
         </section>
 
-        <!-- ==================== 01 / QUI SUIS-JE? ==================== -->
-        <section id="a-propos" class="py-14 sm:py-16 border-b border-rule">
-            <div class="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-6 md:gap-12 items-start">
-                <div>
-                    <h2 class="font-serif text-lg font-bold text-ink">
-                        01. Qui suis-je?
-                    </h2>
+        <!-- ==================== 01. QUI SUIS-JE ==================== -->
+        <section id="qui-suis-je" class="editorial-section">
+            <div class="editorial-grid">
+                <div class="section-label">
+                    <h2>01. Qui suis-je?</h2>
                 </div>
-
                 <div>
-                    <p class="text-[15px] sm:text-base text-ink leading-7">
-                        Étudiant de 19 ans en deuxième année de BUT Science des Données à l'Université de Perpignan (2e de promotion en 1re année avec 15,8/20), titulaire d'un double diplôme Bachibac (18,85/20 avec félicitations du jury). Très motivé par la science des données et l'analyse sportive, avec une grande capacité d'adaptation et un apprentissage rapide.
+                    <p>
+                        Âgé de 19 ans, je suis étudiant en 2e année de BUT Science des Données à l'Université de Perpignan (IUT de Carcassonne). Passionné par la science des données et l'analyse sportive, je me distingue par un apprentissage rapide, une grande capacité d'adaptation et de solides bases en programmation, statistique et mathématiques.
                     </p>
 
-                    <dl class="mt-7 border-t border-rule divide-y divide-rule text-sm sm:text-[15px]">
-                        <div class="py-3 grid grid-cols-1 sm:grid-cols-[170px_1fr] gap-1 sm:gap-4">
-                            <dt class="font-semibold text-ink">Objectif:</dt>
-                            <dd class="text-muted">Stage conventionné (université française) en analyse de données / data science.</dd>
+                    <dl class="kv-list" style="margin-top: 24px;">
+                        <div class="kv-row">
+                            <dt>Objectif:</dt>
+                            <dd>Stage conventionné en analyse de données / data science (convention avec l'Université de Perpignan).</dd>
                         </div>
-                        <div class="py-3 grid grid-cols-1 sm:grid-cols-[170px_1fr] gap-1 sm:gap-4">
-                            <dt class="font-semibold text-ink">Disponibilité:</dt>
-                            <dd class="text-muted">À partir de mai 2027.</dd>
+                        <div class="kv-row">
+                            <dt>Disponibilité:</dt>
+                            <dd>À partir de mai 2027.</dd>
                         </div>
-                        <div class="py-3 grid grid-cols-1 sm:grid-cols-[170px_1fr] gap-1 sm:gap-4">
-                            <dt class="font-semibold text-ink">Langues:</dt>
-                            <dd class="text-muted">
-                                Espagnol (langue maternelle), Catalan (langue maternelle), Anglais (C1 EOI, 2 ans de résidence à Oxford), Français (C1 DALF, études en France).
-                            </dd>
+                        <div class="kv-row">
+                            <dt>Localisation:</dt>
+                            <dd>France (études) / Tenerife, Espagne.</dd>
                         </div>
-                        <div class="py-3 grid grid-cols-1 sm:grid-cols-[170px_1fr] gap-1 sm:gap-4">
-                            <dt class="font-semibold text-ink">Distinctions:</dt>
-                            <dd class="text-muted">
-                                Vainqueur du concours de visualisation de données de l'INSEE de Carcassonne (mai 2026); 3e place au concours national français de visualisation de données de l'INSEE (mai 2026).
-                            </dd>
+                        <div class="kv-row">
+                            <dt>Résultats:</dt>
+                            <dd>15,8/20 en 1re année de BUT (2e de la promotion); Bachibac obtenu avec 18,85/20 (félicitations du jury).</dd>
                         </div>
                     </dl>
                 </div>
             </div>
         </section>
 
-        <!-- ==================== 02 / COMPÉTENCES ==================== -->
-        <section id="competences" class="py-14 sm:py-16 border-b border-rule">
-            <div class="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-6 md:gap-12 items-start">
-                <div>
-                    <h2 class="font-serif text-lg font-bold text-ink">
-                        02. Compétences
-                    </h2>
+        <!-- ==================== 02. COMPÉTENCES ==================== -->
+        <section id="competences" class="editorial-section">
+            <div class="editorial-grid">
+                <div class="section-label">
+                    <h2>02. Compétences</h2>
                 </div>
-
-                <div class="space-y-10">
-                    <!-- Compétences techniques -->
-                    <div>
-                        <h3 class="font-serif text-xl font-bold text-ink mb-3">
-                            Compétences techniques
-                        </h3>
-                        <dl class="border-t border-rule divide-y divide-rule text-sm sm:text-[15px]">
-                            <div class="py-3.5 grid grid-cols-1 sm:grid-cols-[210px_1fr] gap-1.5 sm:gap-6">
-                                <dt class="font-semibold text-ink">Statistique &amp; Analyse:</dt>
-                                <dd class="text-muted">Statistique descriptive, statistique inférentielle, fluctuations, tests d'hypothèses, analyse de données.</dd>
+                <div>
+                    <div class="subsection">
+                        <h3>Compétences techniques</h3>
+                        <dl class="kv-list">
+                            <div class="kv-row">
+                                <dt>Statistique:</dt>
+                                <dd>Statistique descriptive, statistique inférentielle, fluctuations, analyse de données, tests d'hypothèses, Excel avancé, RStudio / RMarkdown, Sphinx.</dd>
                             </div>
-                            <div class="py-3.5 grid grid-cols-1 sm:grid-cols-[210px_1fr] gap-1.5 sm:gap-6">
-                                <dt class="font-semibold text-ink">Programmation &amp; Data:</dt>
-                                <dd class="text-muted">Python (pandas, numpy, tkinter, matplotlib, BeautifulSoup), R (RStudio, RMarkdown, RShiny, ggplot2), SQL, VBA, SAS.</dd>
-                            </div>
-                            <div class="py-3.5 grid grid-cols-1 sm:grid-cols-[210px_1fr] gap-1.5 sm:gap-6">
-                                <dt class="font-semibold text-ink">Outils, BI &amp; SIG:</dt>
-                                <dd class="text-muted">Power BI, Looker Studio, Excel avancé, Sphinx, FME, QGIS, ArcGIS, Access, Looping, Microsoft Office.</dd>
-                            </div>
-                            <div class="py-3.5 grid grid-cols-1 sm:grid-cols-[210px_1fr] gap-1.5 sm:gap-6">
-                                <dt class="font-semibold text-ink">Analyse sportive &amp; Environnements:</dt>
-                                <dd class="text-muted">Longomatch (analyse de football et collecte de données), iMovie, Windows et macOS.</dd>
+                            <div class="kv-row">
+                                <dt>Informatique &amp; Outils:</dt>
+                                <dd>Python (pandas, numpy, tkinter, matplotlib, BeautifulSoup), RShiny, SQL, VBA, SAS, Looping, Access, Power BI, Looker Studio, QGIS, ArcGIS, FME, Longomatch (analyse vidéo et collecte de données sportives), Microsoft Office, Windows et macOS.</dd>
                             </div>
                         </dl>
                     </div>
 
-                    <!-- Compétences transversales -->
-                    <div>
-                        <h3 class="font-serif text-xl font-bold text-ink mb-3">
-                            Compétences transversales
-                        </h3>
-                        <ul class="border-t border-rule divide-y divide-rule text-sm sm:text-[15px] text-muted">
-                            <li class="py-3">Apprentissage rapide et autonomie technique</li>
-                            <li class="py-3">Grande capacité d'adaptation (contexte international et multilingue)</li>
-                            <li class="py-3">Travail en équipe et vulgarisation de résultats complexes (présentations orales, rapports, coaching individuel)</li>
-                            <li class="py-3">Rigueur analytique et gestion de projet de la collecte à la restitution</li>
+                    <div class="subsection">
+                        <h3>Compétences transversales</h3>
+                        <ul class="plain-list">
+                            <li>Apprentissage rapide et autonomie</li>
+                            <li>Grande capacité d'adaptation en environnement international</li>
+                            <li>Rigueur analytique</li>
+                            <li>Travail en équipe</li>
+                            <li>Vulgarisation et restitution de résultats (écrit, oral, audiovisuel)</li>
                         </ul>
                     </div>
+
+                    <div class="subsection">
+                        <h3>Langues</h3>
+                        <dl class="kv-list">
+                            <div class="kv-row">
+                                <dt>Espagnol:</dt>
+                                <dd>Langue maternelle.</dd>
+                            </div>
+                            <div class="kv-row">
+                                <dt>Catalan:</dt>
+                                <dd>Langue maternelle.</dd>
+                            </div>
+                            <div class="kv-row">
+                                <dt>Anglais:</dt>
+                                <dd>Niveau C1 (EOI, 2 ans de résidence à Oxford).</dd>
+                            </div>
+                            <div class="kv-row">
+                                <dt>Français:</dt>
+                                <dd>Niveau C1 (DALF, études universitaires en France).</dd>
+                            </div>
+                        </dl>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- ==================== 03 / PROJETS VALORISÉS ==================== -->
-        <section id="projets" class="py-14 sm:py-16 border-b border-rule">
-            <div class="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-6 md:gap-12 items-start">
-                <div>
-                    <h2 class="font-serif text-lg font-bold text-ink">
-                        03. Projets valorisés
-                    </h2>
-                    <p class="mt-2 text-xs text-muted leading-relaxed">
-                        SAE et expérience présentées en termes simples: contexte, méthode, résultats, apprentissages et perspectives.
+        <!-- ==================== 03. PROJETS VALORISÉS ==================== -->
+        <section id="projets" class="editorial-section">
+            <div class="editorial-grid">
+                <div class="section-label">
+                    <h2>03. Projets valorisés</h2>
+                    <p class="section-note">
+                        Sélectionnez un projet pour consulter le contexte, la méthode, les résultats, les apprentissages et les perspectives.
                     </p>
                 </div>
-
-                <div class="space-y-12">
+                <div>
+                    <div class="project-tabs" role="tablist" aria-label="Projets valorisés">
+                        <button type="button" class="project-tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true" onclick="selectProject(1)">
+                            1. Données satellitaires
+                        </button>
+                        <button type="button" class="project-tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" onclick="selectProject(2)">
+                            2. Enquête sport
+                        </button>
+                        <button type="button" class="project-tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" onclick="selectProject(3)">
+                            3. Analyse football
+                        </button>
+                    </div>
 
                     <!-- Projet 1 -->
-                    <article class="pb-10 border-b border-rule">
-                        <div class="flex flex-wrap items-baseline justify-between gap-2 text-xs text-muted">
-                            <span class="uppercase tracking-wider text-navy font-semibold">Projet 1 — SAE / Projet universitaire (1re année)</span>
-                            <span>Février – Juin 2026</span>
+                    <article id="panel-1" class="project-panel" role="tabpanel" aria-labelledby="tab-1">
+                        <div class="project-meta">
+                            <span class="project-meta-tag">SAE 1re année — Projet universitaire</span>
+                            <span>Fév. 2026 – Juin 2026</span>
                         </div>
-                        <h3 class="mt-1.5 font-serif text-2xl font-bold text-ink leading-snug">
-                            Collecte et analyse de données satellitaires
-                        </h3>
-                        <p class="mt-1.5 text-xs text-muted">
-                            Outils: Python (BeautifulSoup, Pandas, Matplotlib), R (ggplot2), Excel, Power BI
-                        </p>
+                        <h3 class="project-title">Collecte et analyse de données satellitaires</h3>
+                        <p class="project-tools">Outils: Python (BeautifulSoup, Pandas, Matplotlib), R (ggplot2), Excel, Power BI</p>
 
-                        <dl class="mt-5 space-y-3.5 text-sm sm:text-[15px]">
-                            <div>
-                                <dt class="font-semibold text-ink inline">Contexte: </dt>
-                                <dd class="text-muted inline">Exploiter des données satellitaires disponibles en ligne, initialement brutes et hétérogènes, afin d'en tirer des analyses statistiques fiables.</dd>
+                        <dl class="project-details">
+                            <div class="kv-row">
+                                <dt>Contexte:</dt>
+                                <dd>Récupérer et exploiter des données satellitaires publiées en ligne, initialement brutes et hétérogènes, afin de conduire une analyse statistique fiable.</dd>
                             </div>
-                            <div>
-                                <dt class="font-semibold text-ink inline">Méthode et outils: </dt>
-                                <dd class="text-muted inline">Extraction automatisée (web scraping) avec Python et BeautifulSoup; nettoyage et structuration avec Python (Pandas), Excel et Power BI; analyses statistiques et visualisations avec Matplotlib (Python) et ggplot2 (R).</dd>
+                            <div class="kv-row">
+                                <dt>Méthode et outils:</dt>
+                                <dd>Web scraping avec Python (BeautifulSoup), nettoyage et structuration des données sous Python, Excel et Power BI, traitement avec Pandas, puis analyse statistique et datavisualisation avec Matplotlib (Python) et ggplot2 (R).</dd>
                             </div>
-                            <div>
-                                <dt class="font-semibold text-ink inline">Résultats: </dt>
-                                <dd class="text-muted inline">Constitution d'une base de données propre et standardisée, accompagnée d'études statistiques et de graphiques exploitables.</dd>
+                            <div class="kv-row">
+                                <dt>Résultats:</dt>
+                                <dd>Constitution d'un jeu de données propre et standardisé, accompagné d'analyses statistiques et de graphiques synthétiques directement exploitables.</dd>
                             </div>
-                            <div>
-                                <dt class="font-semibold text-ink inline">Ce que j'ai appris: </dt>
-                                <dd class="text-muted inline">Maîtrise complète d'une chaîne de traitement de données (du scraping jusqu'à la datavisualisation) et rigueur dans le nettoyage de données réelles.</dd>
+                            <div class="kv-row">
+                                <dt>Ce que j'ai appris:</dt>
+                                <dd>Mettre en place une chaîne complète de traitement de données, de l'extraction automatisée jusqu'à la datavisualisation, en gérant les anomalies de données réelles.</dd>
                             </div>
-                            <div>
-                                <dt class="font-semibold text-ink inline">Perspectives: </dt>
-                                <dd class="text-muted inline">Automatiser la mise à jour régulière des données et développer un tableau de bord interactif (RShiny ou Power BI).</dd>
+                            <div class="kv-row">
+                                <dt>Perspectives:</dt>
+                                <dd>Automatiser la collecte périodique de nouvelles données et concevoir un tableau de bord interactif sous RShiny ou Power BI.</dd>
                             </div>
                         </dl>
 
-                        <p class="mt-5 text-sm">
-                            <a href="documents/rapport-sae-satellites.pdf" download class="editorial-link">Télécharger le rapport de SAE (PDF)</a>
+                        <!-- Note: Si Rapport_finale.pdf correspond au projet 2 (Enquête globale sur le sport), déplacez simplement le bloc <p class="project-link"> ci-dessous dans l'article id="panel-2". -->
+                        <p class="project-link">
+                            <a href="./Rapport_finale.pdf" target="_blank" rel="noopener">Consulter le rapport de SAE (PDF)</a>
                         </p>
                     </article>
 
                     <!-- Projet 2 -->
-                    <article class="pb-10 border-b border-rule">
-                        <div class="flex flex-wrap items-baseline justify-between gap-2 text-xs text-muted">
-                            <span class="uppercase tracking-wider text-navy font-semibold">Projet 2 — SAE / Projet universitaire (1re année)</span>
-                            <span>Septembre 2025 – Janvier 2026</span>
+                    <article id="panel-2" class="project-panel" role="tabpanel" aria-labelledby="tab-2" hidden>
+                        <div class="project-meta">
+                            <span class="project-meta-tag">SAE 1re année — Projet universitaire</span>
+                            <span>Sept. 2025 – Jan. 2026</span>
                         </div>
-                        <h3 class="mt-1.5 font-serif text-2xl font-bold text-ink leading-snug">
-                            Enquête globale sur la pratique sportive et la consommation audiovisuelle
-                        </h3>
-                        <p class="mt-1.5 text-xs text-muted">
-                            Outils: Sphinx, Excel, Looker Studio, Power BI, PowerPoint
-                        </p>
+                        <h3 class="project-title">Enquête globale sur la pratique sportive et les habitudes de consommation audiovisuelle</h3>
+                        <p class="project-tools">Outils: Sphinx, Excel, Looker Studio, Power BI, PowerPoint</p>
 
-                        <dl class="mt-5 space-y-3.5 text-sm sm:text-[15px]">
-                            <div>
-                                <dt class="font-semibold text-ink inline">Contexte: </dt>
-                                <dd class="text-muted inline">Mesurer et tester l'existence d'une corrélation entre la pratique sportive réelle et les habitudes de consommation audiovisuelle de sport à l'échelle internationale.</dd>
+                        <dl class="project-details">
+                            <div class="kv-row">
+                                <dt>Contexte:</dt>
+                                <dd>Étudier à l'échelle internationale l'existence d'une corrélation entre la consommation audiovisuelle de sport et la pratique sportive réelle.</dd>
                             </div>
-                            <div>
-                                <dt class="font-semibold text-ink inline">Méthode et outils: </dt>
-                                <dd class="text-muted inline">Conception d'un questionnaire en 4 langues sous Sphinx; diffusion sur 4 continents et dans plus de 15 pays; extraction et traitement sous Excel; étude statistique complète pour contraster notre hypothèse; datavisualisation avec Excel, Looker Studio et Power BI; restitution sur PowerPoint.</dd>
+                            <div class="kv-row">
+                                <dt>Méthode et outils:</dt>
+                                <dd>Conception d'un questionnaire en 4 langues sous Sphinx, diffusion internationale (4 continents, plus de 15 pays), extraction et traitement sous Excel, étude statistique complète pour tester la corrélation, datavisualisation (Excel, Looker Studio, Power BI) et présentation des conclusions sur PowerPoint.</dd>
                             </div>
-                            <div>
-                                <dt class="font-semibold text-ink inline">Résultats: </dt>
-                                <dd class="text-muted inline">Analyse cohérente d'un échantillon international permettant de nuancer et vérifier l'hypothèse de départ, présentée de manière visuelle et accessible.</dd>
+                            <div class="kv-row">
+                                <dt>Résultats:</dt>
+                                <dd>Production d'une étude statistique rigoureuse sur un échantillon international, appuyée par des visualisations claires permettant de nuancer et vérifier l'hypothèse initiale.</dd>
                             </div>
-                            <div>
-                                <dt class="font-semibold text-ink inline">Ce que j'ai appris: </dt>
-                                <dd class="text-muted inline">Conception méthodologique d'une enquête multilingue, gestion de biais de collecte et choix des graphiques les plus pertinents selon le public.</dd>
+                            <div class="kv-row">
+                                <dt>Ce que j'ai appris:</dt>
+                                <dd>Structurer une enquête multilingue de bout en bout, limiter les biais de collecte et choisir des représentations graphiques adaptées à la restitution.</dd>
                             </div>
-                            <div>
-                                <dt class="font-semibold text-ink inline">Perspectives: </dt>
-                                <dd class="text-muted inline">Segmenter davantage les analyses par discipline sportive et par tranche d'âge sur un échantillon élargi.</dd>
-                            </div>
-                        </dl>
-
-                        <p class="mt-5 text-sm">
-                            <a href="documents/rapport-sae-enquete-sport.pdf" download class="editorial-link">Télécharger le rapport de SAE (PDF)</a>
-                        </p>
-                    </article>
-
-                    <!-- Projet 3 -->
-                    <article>
-                        <div class="flex flex-wrap items-baseline justify-between gap-2 text-xs text-muted">
-                            <span class="uppercase tracking-wider text-navy font-semibold">Projet 3 — Bénévolat, CDAFB Tegueste (Tenerife)</span>
-                            <span>Septembre 2024 – Mai 2025 (8 mois)</span>
-                        </div>
-                        <h3 class="mt-1.5 font-serif text-2xl font-bold text-ink leading-snug">
-                            Analyse vidéo et de données pour une équipe de football
-                        </h3>
-                        <p class="mt-1.5 text-xs text-muted">
-                            Outils: Longomatch, Excel, Power BI, iMovie
-                        </p>
-
-                        <dl class="mt-5 space-y-3.5 text-sm sm:text-[15px]">
-                            <div>
-                                <dt class="font-semibold text-ink inline">Contexte: </dt>
-                                <dd class="text-muted inline">Aider le staff technique et les joueurs d'une équipe U19 (Juvenil) à améliorer leurs performances collectives et individuelles grâce à des indicateurs objectifs.</dd>
-                            </div>
-                            <div>
-                                <dt class="font-semibold text-ink inline">Méthode et outils: </dt>
-                                <dd class="text-muted inline">Collecte manuelle des données de 13 matchs à partir d'enregistrements vidéo via Longomatch; identification d'indicateurs clés créateurs de valeur sous Excel; création de cartes d'Expected Goals (xG) et de graphiques d'évolution de match (match flow) avec Excel, Power BI et Longomatch; montage de synthèses vidéo sous iMovie.</dd>
-                            </div>
-                            <div>
-                                <dt class="font-semibold text-ink inline">Résultats: </dt>
-                                <dd class="text-muted inline">Livraison régulière de rapports post-match à l'entraîneur principal et séances de travail individualisées avec les joueurs pour clarifier les principes tactiques.</dd>
-                            </div>
-                            <div>
-                                <dt class="font-semibold text-ink inline">Ce que j'ai appris: </dt>
-                                <dd class="text-muted inline">Traduire des données brutes en recommandations concrètes et compréhensibles par des non-techniciens (entraîneurs et joueurs).</dd>
-                            </div>
-                            <div>
-                                <dt class="font-semibold text-ink inline">Perspectives: </dt>
-                                <dd class="text-muted inline">Intégrer des données de suivi automatisées (event data / tracking) et industrialiser les tableaux de bord post-match.</dd>
-                            </div>
-                        </dl>
-                    </article>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== 04 / PARCOURS, DISTINCTIONS & RÉFÉRENCES ==================== -->
-        <section id="parcours" class="py-14 sm:py-16 border-b border-rule">
-            <div class="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-6 md:gap-12 items-start">
-                <div>
-                    <h2 class="font-serif text-lg font-bold text-ink">
-                        04. Parcours &amp; Références
-                    </h2>
-                </div>
-
-                <div class="space-y-10">
-                    <!-- Formation -->
-                    <div>
-                        <h3 class="font-serif text-xl font-bold text-ink mb-3">Formation</h3>
-                        <div class="border-t border-rule divide-y divide-rule text-sm sm:text-[15px]">
-                            <div class="py-4 grid grid-cols-1 sm:grid-cols-[150px_1fr] gap-1 sm:gap-6">
-                                <span class="text-xs text-muted pt-1">Depuis sept. 2025</span>
-                                <div>
-                                    <p class="font-semibold text-ink">BUT Science des Données (2e année) — Université de Perpignan</p>
-                                    <p class="mt-1 text-muted">1re année: 15,8/20, 2e de promotion.</p>
-                                </div>
-                            </div>
-                            <div class="py-4 grid grid-cols-1 sm:grid-cols-[150px_1fr] gap-1 sm:gap-6">
-                                <span class="text-xs text-muted pt-1">2023 – 2025</span>
-                                <div>
-                                    <p class="font-semibold text-ink">Double diplôme Bachibac (espagnol et français) — IES Canarias Cabrera Pinto, Tenerife</p>
-                                    <p class="mt-1 text-muted">Spécialités Mathématiques, Physique et Chimie — 18,85/20 avec félicitations du jury.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Engagement bénévole complémentaire -->
-                    <div>
-                        <h3 class="font-serif text-xl font-bold text-ink mb-3">Engagement bénévole</h3>
-                        <div class="border-t border-rule divide-y divide-rule text-sm sm:text-[15px]">
-                            <div class="py-4 grid grid-cols-1 sm:grid-cols-[150px_1fr] gap-1 sm:gap-6">
-                                <span class="text-xs text-muted pt-1">Juillet 2023 (1 mois)</span>
-                                <div>
-                                    <p class="font-semibold text-ink">Chantier de bénévoles — MónNatura Pirineus (Esterri d'Àneu, Catalogne)</p>
-                                    <p class="mt-1 text-muted">Découverte, préservation de la nature et travail en équipe.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Prix et distinctions -->
-                    <div>
-                        <h3 class="font-serif text-xl font-bold text-ink mb-3">Prix et distinctions</h3>
-                        <div class="border-t border-rule divide-y divide-rule text-sm sm:text-[15px]">
-                            <div class="py-4 grid grid-cols-1 sm:grid-cols-[150px_1fr] gap-1 sm:gap-6">
-                                <span class="text-xs text-muted pt-1">Mai 2026</span>
-                                <p class="text-ink">Vainqueur du concours de visualisation de données de l'INSEE de Carcassonne.</p>
-                            </div>
-                            <div class="py-4 grid grid-cols-1 sm:grid-cols-[150px_1fr] gap-1 sm:gap-6">
-                                <span class="text-xs text-muted pt-1">Mai 2026</span>
-                                <p class="text-ink">3e place au concours national français de visualisation de données de l'INSEE.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Références -->
-                    <div>
-                        <h3 class="font-serif text-xl font-bold text-ink mb-3">Références</h3>
-                        <div class="border-t border-rule divide-y divide-rule text-sm sm:text-[15px]">
-                            <div class="py-4">
-                                <p class="font-semibold text-ink">Isabelle Ufarte</p>
-                                <p class="text-muted">Cheffe du département Science des Données, Université de Perpignan</p>
-                                <p class="mt-1 text-muted">
-                                    Email: <a href="mailto:isabelle.ufarte@univ-perp.fr" class="editorial-link">isabelle.ufarte@univ-perp.fr</a>
-                                </p>
-                            </div>
-                            <div class="py-4">
-                                <p class="font-semibold text-ink">Antonio Jesús Francisco Fernández</p>
-                                <p class="text-muted">Entraîneur principal, CDAFB Tegueste Juvenil (au moment de la collaboration)</p>
-                                <p class="mt-1 text-muted">
-                                    Email: <a href="mailto:ajfrafer@gmail.com" class="editorial-link">ajfrafer@gmail.com</a>
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== 05 / DOCUMENTS EN TÉLÉCHARGEMENT ==================== -->
-        <section id="documents" class="py-14 sm:py-16 border-b border-rule">
-            <div class="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-6 md:gap-12 items-start">
-                <div>
-                    <h2 class="font-serif text-lg font-bold text-ink">
-                        05. Documents
-                    </h2>
-                </div>
-
-                <div>
-                    <!--
-                        POUR GITHUB PAGES:
-                        Créez un dossier "documents/" à la racine de votre dépôt GitHub (au même niveau que index.html)
-                        et placez-y vos fichiers PDF avec les noms exacts ci-dessous:
-                        - documents/CV_Romen_Casares_Bello.pdf
-                        - documents/rapport-sae-satellites.pdf
-                        - documents/rapport-sae-enquete-sport.pdf
-                    -->
-                    <ul class="border-t border-rule divide-y divide-rule text-sm sm:text-[15px]">
-                        <li class="py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                            <span class="text-ink">Curriculum Vitae — Romén Casares Bello</span>
-                            <a href="documents/CV_Romen_Casares_Bello.pdf" download class="editorial-link text-sm">
-                                Télécharger (PDF)
-                            </a>
-                        </li>
-                        <li class="py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                            <span class="text-ink">Rapport de SAE: Collecte et analyse de données satellitaires</span>
-                            <a href="documents/rapport-sae-satellites.pdf" download class="editorial-link text-sm">
-                                Télécharger (PDF)
-                            </a>
-                        </li>
-                        <li class="py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                            <span class="text-ink">Rapport de SAE: Enquête globale sur la pratique et la consommation sportive</span>
-                            <a href="documents/rapport-sae-enquete-sport.pdf" download class="editorial-link text-sm">
-                                Télécharger (PDF)
-                            </a>
-                        </li>
-                        <!--
-                            Décommentez ce bloc lorsque vos badges de compétences seront disponibles:
-                            <li class="py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                                <span class="text-ink">Badges de compétences (BUT Science des Données)</span>
-                                <a href="documents/badges-competences.pdf" download class="editorial-link text-sm">
-                                    Télécharger (PDF)
-                                </a>
-                            </li>
-                        -->
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== 06 / MES PASSIONS ==================== -->
-        <section id="passions" class="py-14 sm:py-16 border-b border-rule">
-            <div class="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-6 md:gap-12 items-start">
-                <div>
-                    <h2 class="font-serif text-lg font-bold text-ink">
-                        06. Mes passions
-                    </h2>
-                </div>
-
-                <dl class="border-t border-rule divide-y divide-rule text-sm sm:text-[15px]">
-                    <div class="py-3.5 grid grid-cols-1 sm:grid-cols-[150px_1fr] gap-1 sm:gap-6">
-                        <dt class="font-semibold text-ink">Musique:</dt>
-                        <dd class="text-muted">Guitare et production musicale.</dd>
-                    </div>
-                    <div class="py-3.5 grid grid-cols-1 sm:grid-cols-[150px_1fr] gap-1 sm:gap-6">
-                        <dt class="font-semibold text-ink">Sport:</dt>
-                        <dd class="text-muted">Football et tennis (pratique, analyse tactique et statistique).</dd>
-                    </div>
-                </dl>
-            </div>
-        </section>
-
-        <!-- ==================== 07 / CONTACT ==================== -->
-        <section id="contact" class="py-14 sm:py-16">
-            <div class="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-6 md:gap-12 items-start">
-                <div>
-                    <h2 class="font-serif text-lg font-bold text-ink">
-                        07. Contact
-                    </h2>
-                </div>
-
-                <div>
-                    <dl class="border-t border-rule divide-y divide-rule text-sm sm:text-[15px]">
-                        <div class="py-3.5 grid grid-cols-1 sm:grid-cols-[150px_1fr] gap-1.5 sm:gap-6 items-baseline">
-                            <dt class="font-semibold text-ink">Email:</dt>
-                            <dd class="flex flex-wrap items-center gap-x-4 gap-y-1">
-                                <a href="mailto:romencb@gmail.com" class="editorial-link">romencb@gmail.com</a>
-                                <button type="button" onclick="copyEmail()" class="text-xs text-muted hover:text-navy underline underline-offset-2 cursor-pointer">
-                                    Copier l'e-mail
-                                </button>
-                                <span id="copy-feedback" class="text-xs text-navy hidden" aria-live="polite">Copié.</span>
-                            </dd>
-                        </div>
-                        <div class="py-3.5 grid grid-cols-1 sm:grid-cols-[150px_1fr] gap-1.5 sm:gap-6">
-                            <dt class="font-semibold text-ink">Téléphone:</dt>
-                            <dd>
-                                <a href="tel:+34623061146" class="editorial-link">+34 623 06 11 46</a>
-                            </dd>
-                        </div>
-                        <div class="py-3.5 grid grid-cols-1 sm:grid-cols-[150px_1fr] gap-1.5 sm:gap-6">
-                            <dt class="font-semibold text-ink">LinkedIn:</dt>
-                            <dd>
-                                <!-- Remplacez l'attribut href ci-dessous par l'URL exacte de votre profil LinkedIn -->
-                                <a href="https://www.linkedin.com/in/" target="_blank" rel="noopener noreferrer" class="editorial-link">
-                                    Romen Casares Bello
-                                </a>
-                            </dd>
-                        </div>
-                        <div class="py-3.5 grid grid-cols-1 sm:grid-cols-[150px_1fr] gap-1.5 sm:gap-6">
-                            <dt class="font-semibold text-ink">Localisation:</dt>
-                            <dd class="text-muted">Carcassonne / Perpignan (études) &amp; San Cristóbal de La Laguna, Tenerife.</dd>
-                        </div>
-                    </dl>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== 02 / COMPÉTENCES ==================== -->
-        <section id="competences" class="py-14 sm:py-16 border-b border-rule">
-            <div class="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-6 md:gap-12 items-start">
-                <div>
-                    <h2 class="font-serif text-lg font-bold text-ink">
-                        02. Compétences
-                    </h2>
-                </div>
-
-                <div class="space-y-10">
-                    <!-- Compétences techniques -->
-                    <div>
-                        <h3 class="font-serif text-xl font-bold text-ink mb-3">
-                            Compétences techniques
-                        </h3>
-                        <dl class="border-t border-rule divide-y divide-rule text-sm sm:text-[15px]">
-                            <div class="py-3.5 grid grid-cols-1 sm:grid-cols-[210px_1fr] gap-1.5 sm:gap-6">
-                                <dt class="font-semibold text-ink">Statistique &amp; Analyse:</dt>
-                                <dd class="text-muted">Statistique descriptive, statistique inférentielle, fluctuations, analyse de données.</dd>
-                            </div>
-                            <div class="py-3.5 grid grid-cols-1 sm:grid-cols-[210px_1fr] gap-1.5 sm:gap-6">
-                                <dt class="font-semibold text-ink">Programmation &amp; Data:</dt>
-                                <dd class="text-muted">Python (pandas, numpy, tkinter, matplotlib), R &amp; RStudio (ggplot2, RShiny, RMarkdown), SQL, VBA, SAS.</dd>
-                            </div>
-                            <div class="py-3.5 grid grid-cols-1 sm:grid-cols-[210px_1fr] gap-1.5 sm:gap-6">
-                                <dt class="font-semibold text-ink">Outils BI, Enquêtes &amp; SIG:</dt>
-                                <dd class="text-muted">Excel avancé, Power BI, Looker Studio, Sphinx, Looping, Microsoft Access, ArcGIS (notions), Pack Office.</dd>
-                            </div>
-                            <div class="py-3.5 grid grid-cols-1 sm:grid-cols-[210px_1fr] gap-1.5 sm:gap-6">
-                                <dt class="font-semibold text-ink">Analyse sportive &amp; Systèmes:</dt>
-                                <dd class="text-muted">Longomatch (collecte et analyse vidéo sportive), Windows, macOS.</dd>
-                            </div>
-                        </dl>
-                    </div>
-
-                    <!-- Compétences transversales -->
-                    <div>
-                        <h3 class="font-serif text-xl font-bold text-ink mb-3">
-                            Compétences transversales
-                        </h3>
-                        <p class="text-sm sm:text-[15px] text-muted leading-7 border-t border-rule pt-3.5">
-                            Forte motivation pour la science des données, apprentissage rapide, grande capacité d'adaptation, travail en équipe, rigueur analytique, communication multilingue (4 langues) et restitution de résultats (rapports écrits, présentations orales et audiovisuelles).
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== 03 / PROJETS VALORISÉS ==================== -->
-        <section id="projets" class="py-14 sm:py-16 border-b border-rule">
-            <div class="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-6 md:gap-12 items-start">
-                <div>
-                    <h2 class="font-serif text-lg font-bold text-ink">
-                        03. Projets valorisés
-                    </h2>
-                    <p class="mt-2 text-xs text-muted leading-relaxed">
-                        Trois projets présentés en termes simples selon la grille d'analyse: contexte, méthode, résultats, apprentissages et perspectives.
-                    </p>
-                </div>
-
-                <div class="space-y-12">
-
-                    <!-- Projet 1 -->
-                    <article class="pb-10 border-b border-rule">
-                        <div class="flex flex-wrap items-baseline justify-between gap-2 text-xs text-muted">
-                            <span class="uppercase tracking-wider text-navy font-semibold">Projet 1 — SAE / Projet universitaire</span>
-                            <span>Février – Juin 2026</span>
-                        </div>
-                        <h3 class="mt-1.5 font-serif text-2xl font-bold text-ink leading-snug">
-                            Collecte et traitement de données de satellites
-                        </h3>
-                        <p class="mt-1.5 text-xs text-muted">
-                            Outils: Python (BeautifulSoup, Pandas, Matplotlib), R (ggplot2), Excel
-                        </p>
-
-                        <dl class="mt-5 space-y-3.5 text-sm sm:text-[15px]">
-                            <div>
-                                <dt class="font-semibold text-ink inline">Le contexte: </dt>
-                                <dd class="text-muted inline">Récupérer, structurer et analyser des données brutes issues de sources web sur les satellites afin de les rendre exploitables pour l'analyse statistique.</dd>
-                            </div>
-                            <div>
-                                <dt class="font-semibold text-ink inline">Méthode et outils utilisés: </dt>
-                                <dd class="text-muted inline">Web scraping avec BeautifulSoup, traitement avec Pandas, nettoyage et standardisation sous Python et Excel, puis études statistiques et datavisualisation avec Matplotlib (Python) et ggplot2 (R).</dd>
-                            </div>
-                            <div>
-                                <dt class="font-semibold text-ink inline">Résultats: </dt>
-                                <dd class="text-muted inline">Obtention d'un jeu de données propre et standardisé, accompagné d'analyses statistiques et de graphiques clairs résumant les caractéristiques des satellites étudiés.</dd>
-                            </div>
-                            <div>
-                                <dt class="font-semibold text-ink inline">Ce que j'ai appris: </dt>
-                                <dd class="text-muted inline">Automatiser la collecte de données sur le web, traiter les incohérences de formats bruts et produire des visualisations complémentaires en Python et en R.</dd>
-                            </div>
-                            <div>
-                                <dt class="font-semibold text-ink inline">Perspectives: </dt>
-                                <dd class="text-muted inline">Automatiser entièrement la mise à jour périodique de la base et développer une interface interactive pour explorer les données.</dd>
-                            </div>
-                        </dl>
-                    </article>
-
-                    <!-- Projet 2 -->
-                    <article class="pb-10 border-b border-rule">
-                        <div class="flex flex-wrap items-baseline justify-between gap-2 text-xs text-muted">
-                            <span class="uppercase tracking-wider text-navy font-semibold">Projet 2 — SAE / Projet universitaire</span>
-                            <span>Septembre 2025 – Janvier 2026</span>
-                        </div>
-                        <h3 class="mt-1.5 font-serif text-2xl font-bold text-ink leading-snug">
-                            Enquête mondiale sur les habitudes de pratique et de visionnage du sport
-                        </h3>
-                        <p class="mt-1.5 text-xs text-muted">
-                            Outils: Sphinx, Excel, Looker Studio, Power BI, PowerPoint
-                        </p>
-
-                        <dl class="mt-5 space-y-3.5 text-sm sm:text-[15px]">
-                            <div>
-                                <dt class="font-semibold text-ink inline">Le contexte: </dt>
-                                <dd class="text-muted inline">Étudier l'existence d'une corrélation entre la pratique sportive personnelle et les habitudes de visionnage du sport à l'échelle internationale.</dd>
-                            </div>
-                            <div>
-                                <dt class="font-semibold text-ink inline">Méthode et outils utilisés: </dt>
-                                <dd class="text-muted inline">Conception d'un questionnaire en 4 langues sous Sphinx, diffusion internationale sur 4 continents et dans plus de 15 pays, extraction sous Excel, analyse statistique de corrélation, datavisualisation (Excel, Looker Studio, Power BI) et restitution sous PowerPoint.</dd>
-                            </div>
-                            <div>
-                                <dt class="font-semibold text-ink inline">Résultats: </dt>
-                                <dd class="text-muted inline">Une étude statistique complète mettant en évidence les liens entre pratique et visionnage, illustrée par des tableaux de bord lisibles et une présentation synthétique.</dd>
-                            </div>
-                            <div>
-                                <dt class="font-semibold text-ink inline">Ce que j'ai appris: </dt>
-                                <dd class="text-muted inline">Piloter une enquête de bout en bout, concevoir un questionnaire multilingue cohérent et croiser plusieurs outils de BI pour vulgariser des résultats.</dd>
-                            </div>
-                            <div>
-                                <dt class="font-semibold text-ink inline">Perspectives: </dt>
-                                <dd class="text-muted inline">Élargir l'échantillon par tranche d'âge et affiner l'analyse statistique par discipline sportive et par zone géographique.</dd>
+                            <div class="kv-row">
+                                <dt>Perspectives:</dt>
+                                <dd>Élargir l'échantillon pour approfondir la segmentation par discipline sportive, zone géographique et tranche d'âge.</dd>
                             </div>
                         </dl>
                     </article>
 
                     <!-- Projet 3 -->
-                    <article>
-                        <div class="flex flex-wrap items-baseline justify-between gap-2 text-xs text-muted">
-                            <span class="uppercase tracking-wider text-navy font-semibold">Projet 3 — CDAFB Tegueste, Tenerife</span>
-                            <span>Septembre 2024 – Mai 2025</span>
+                    <article id="panel-3" class="project-panel" role="tabpanel" aria-labelledby="tab-3" hidden>
+                        <div class="project-meta">
+                            <span class="project-meta-tag">CDAFB Tegueste — Tenerife</span>
+                            <span>Sept. 2024 – Mai 2025</span>
                         </div>
-                        <h3 class="mt-1.5 font-serif text-2xl font-bold text-ink leading-snug">
-                            Analyse de la performance d'une équipe de football
-                        </h3>
-                        <p class="mt-1.5 text-xs text-muted">
-                            Outils: Longomatch, Excel, Word, iMovie
-                        </p>
+                        <h3 class="project-title">Amélioration de la performance d'une équipe de football par l'analyse vidéo et de données</h3>
+                        <p class="project-tools">Outils: Longomatch, Excel, Power BI, iMovie</p>
 
-                        <dl class="mt-5 space-y-3.5 text-sm sm:text-[15px]">
-                            <div>
-                                <dt class="font-semibold text-ink inline">Le contexte: </dt>
-                                <dd class="text-muted inline">Aider une équipe de football à améliorer ses performances collectives en exploitant de façon structurée les enregistrements vidéo de ses matchs.</dd>
+                        <dl class="project-details">
+                            <div class="kv-row">
+                                <dt>Contexte:</dt>
+                                <dd>Apporter au staff technique et aux joueurs d'une équipe U19 (Juvenil) des indicateurs objectifs pour optimiser la performance collective et individuelle.</dd>
                             </div>
-                            <div>
-                                <dt class="font-semibold text-ink inline">Méthode et outils utilisés: </dt>
-                                <dd class="text-muted inline">Collecte manuelle de données sur 13 matchs à partir d'enregistrements vidéo, prise en main de Longomatch, identification d'indicateurs clés sur Excel, création de graphiques et rapports écrits (Excel, Word), et montage de présentations audiovisuelles sur iMovie.</dd>
+                            <div class="kv-row">
+                                <dt>Méthode et outils:</dt>
+                                <dd>Collecte manuelle de données sur 13 matchs à partir d'enregistrements vidéo via Longomatch, identification d'indicateurs clés sur Excel, visualisations (Excel, Power BI, Longomatch), création de cartes d'xG et de graphiques d'évolution de match (match flow), et présentations audiovisuelles avec iMovie.</dd>
                             </div>
-                            <div>
-                                <dt class="font-semibold text-ink inline">Résultats: </dt>
-                                <dd class="text-muted inline">Production de bilans chiffrés et de synthèses vidéo directement utilisables par l'entraîneur et les joueurs pour ajuster le travail tactique.</dd>
+                            <div class="kv-row">
+                                <dt>Résultats:</dt>
+                                <dd>Remise régulière de rapports post-match à l'entraîneur principal et séances de travail individualisées avec les joueurs pour faciliter la compréhension des principes tactiques.</dd>
                             </div>
-                            <div>
-                                <dt class="font-semibold text-ink inline">Ce que j'ai appris: </dt>
-                                <dd class="text-muted inline">Transformer des séquences de jeu en indicateurs mesurables, adapter mes restitutions à un public non technique et assurer un suivi rigoureux sur toute une saison.</dd>
+                            <div class="kv-row">
+                                <dt>Ce que j'ai appris:</dt>
+                                <dd>Transformer des séquences vidéo en métriques pertinentes et vulgariser des analyses chiffrées pour un public sportif non technique.</dd>
                             </div>
-                            <div>
-                                <dt class="font-semibold text-ink inline">Perspectives: </dt>
-                                <dd class="text-muted inline">Coupler l'analyse vidéo avec des scripts Python ou R afin d'automatiser la génération des rapports statistiques d'après-match.</dd>
+                            <div class="kv-row">
+                                <dt>Perspectives:</dt>
+                                <dd>Automatiser une partie du traitement statistique avec Python ou R et intégrer des flux de données de suivi avancés.</dd>
                             </div>
                         </dl>
                     </article>
-
                 </div>
             </div>
         </section>
 
-        <!-- ==================== 04 / PARCOURS, DISTINCTIONS & RÉFÉRENCES ==================== -->
-        <section id="parcours" class="py-14 sm:py-16 border-b border-rule">
-            <div class="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-6 md:gap-12 items-start">
-                <div>
-                    <h2 class="font-serif text-lg font-bold text-ink">
-                        04. Parcours &amp; Références
-                    </h2>
+        <!-- ==================== 04. PARCOURS, DISTINCTIONS & RÉFÉRENCES ==================== -->
+        <section id="parcours" class="editorial-section">
+            <div class="editorial-grid">
+                <div class="section-label">
+                    <h2>04. Parcours &amp; Références</h2>
                 </div>
-
-                <div class="space-y-10">
-                    <!-- Formation -->
-                    <div>
-                        <h3 class="font-serif text-xl font-bold text-ink mb-3">Formation</h3>
-                        <div class="border-t border-rule divide-y divide-rule text-sm sm:text-[15px]">
-                            <div class="py-4 grid grid-cols-1 sm:grid-cols-[150px_1fr] gap-1 sm:gap-6">
-                                <span class="text-xs text-muted pt-1">Depuis sept. 2025</span>
-                                <div>
-                                    <p class="font-semibold text-ink">BUT Science des Données — Université de Perpignan</p>
-                                    <p class="mt-1 text-muted">16,03/20 au premier semestre, rang 2/37.</p>
-                                </div>
+                <div>
+                    <div class="subsection">
+                        <h3>Formation</h3>
+                        <dl class="kv-list">
+                            <div class="kv-row">
+                                <dt>Depuis sept. 2025</dt>
+                                <dd>
+                                    <strong style="color: var(--ink);">BUT Science des Données (2e année) — Université de Perpignan</strong><br>
+                                    Moyenne de 1re année: 15,8/20, 2e de la promotion.
+                                </dd>
                             </div>
-                            <div class="py-4 grid grid-cols-1 sm:grid-cols-[150px_1fr] gap-1 sm:gap-6">
-                                <span class="text-xs text-muted pt-1">2023 – 2025</span>
-                                <div>
-                                    <p class="font-semibold text-ink">Bachibac (spécialités Maths, Physique-Chimie) — IES Canarias Cabrera Pinto, Tenerife</p>
-                                    <p class="mt-1 text-muted">Note: 18,85/20, mention Très Bien avec félicitations du jury.</p>
-                                </div>
+                            <div class="kv-row">
+                                <dt>2023 – 2025</dt>
+                                <dd>
+                                    <strong style="color: var(--ink);">Double diplôme Bachibac (espagnol et français) — IES Canarias Cabrera Pinto, Tenerife</strong><br>
+                                    Spécialités: Mathématiques, Physique et Chimie. Note: 18,85/20 avec mention « Très bien avec félicitations du jury ».
+                                </dd>
                             </div>
-                        </div>
+                        </dl>
                     </div>
 
-                    <!-- Distinctions & Engagement -->
-                    <div>
-                        <h3 class="font-serif text-xl font-bold text-ink mb-3">Distinctions &amp; Engagement</h3>
-                        <div class="border-t border-rule divide-y divide-rule text-sm sm:text-[15px]">
-                            <div class="py-4 grid grid-cols-1 sm:grid-cols-[150px_1fr] gap-1 sm:gap-6">
-                                <span class="text-xs text-muted pt-1">Mai 2026</span>
-                                <p class="text-ink">Vainqueur du concours de datavisualisation de Carcassonne.</p>
+                    <div class="subsection">
+                        <h3>Autre expérience</h3>
+                        <dl class="kv-list">
+                            <div class="kv-row">
+                                <dt>Juillet 2023 (1 mois)</dt>
+                                <dd>
+                                    <strong style="color: var(--ink);">Chantier nature MónNatura Pirineus — Esterri d'Àneu, Catalogne</strong><br>
+                                    Découverte et préservation de la nature, travail en équipe.
+                                </dd>
                             </div>
-                            <div class="py-4 grid grid-cols-1 sm:grid-cols-[150px_1fr] gap-1 sm:gap-6">
-                                <span class="text-xs text-muted pt-1">Juillet 2023</span>
-                                <div>
-                                    <p class="font-semibold text-ink">Chantier de bénévoles — MónNatura Pirineus (Esterri d'Àneu, Catalogne)</p>
-                                    <p class="mt-1 text-muted">Préservation et découverte de la nature, travail en équipe.</p>
-                                </div>
-                            </div>
-                        </div>
+                        </dl>
                     </div>
 
-                    <!-- Références -->
-                    <div>
-                        <h3 class="font-serif text-xl font-bold text-ink mb-3">Références</h3>
-                        <div class="border-t border-rule divide-y divide-rule text-sm sm:text-[15px]">
-                            <div class="py-4">
-                                <p class="font-semibold text-ink">Antonio Jesús Francisco Fernández</p>
-                                <p class="text-muted">Entraîneur, CDAFB Tegueste</p>
+                    <div class="subsection">
+                        <h3>Distinctions</h3>
+                        <dl class="kv-list">
+                            <div class="kv-row">
+                                <dt>Mai 2026</dt>
+                                <dd>Vainqueur du concours de visualisation de données de l'INSEE de Carcassonne.</dd>
                             </div>
-                            <div class="py-4">
-                                <p class="font-semibold text-ink">Isabelle Ufarte</p>
-                                <p class="text-muted">Cheffe de département Science des Données, Université de Perpignan</p>
-                                <p class="mt-1 text-muted">
-                                    Courriel: <a href="mailto:isabelle.ufarte@univ-perp.fr" class="editorial-link">isabelle.ufarte@univ-perp.fr</a>
-                                </p>
+                            <div class="kv-row">
+                                <dt>Mai 2026</dt>
+                                <dd>3e place au concours national français de visualisation de données de l'INSEE.</dd>
                             </div>
-                        </div>
+                        </dl>
+                    </div>
+
+                    <div class="subsection">
+                        <h3>Références</h3>
+                        <dl class="kv-list">
+                            <div class="kv-row">
+                                <dt>Isabelle Ufarte</dt>
+                                <dd>
+                                    Cheffe du département Science des Données, Université de Perpignan<br>
+                                    E-mail: <a href="mailto:isabelle.ufarte@univ-perp.fr">isabelle.ufarte@univ-perp.fr</a>
+                                </dd>
+                            </div>
+                            <div class="kv-row">
+                                <dt>Antonio Jesús Francisco Fernández</dt>
+                                <dd>
+                                    Entraîneur principal, CDAFB Tegueste Juvenil<br>
+                                    E-mail: <a href="mailto:ajfrafer@gmail.com">ajfrafer@gmail.com</a>
+                                </dd>
+                            </div>
+                        </dl>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ==================== 05 / DOCUMENTS EN TÉLÉCHARGEMENT ==================== -->
-        <section id="documents" class="py-14 sm:py-16 border-b border-rule">
-            <div class="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-6 md:gap-12 items-start">
-                <div>
-                    <h2 class="font-serif text-lg font-bold text-ink">
-                        05. Documents
-                    </h2>
+        <!-- ==================== 05. DOCUMENTS EN TÉLÉCHARGEMENT ==================== -->
+        <section id="documents" class="editorial-section">
+            <div class="editorial-grid">
+                <div class="section-label">
+                    <h2>05. Documents</h2>
                 </div>
-
                 <div>
-                    <!--
-                        POUR GITHUB PAGES:
-                        Créez un dossier "documents/" à la racine du dépôt et déposez-y vos fichiers PDF
-                        avec les noms correspondants ci-dessous.
-                    -->
-                    <ul class="border-t border-rule divide-y divide-rule text-sm sm:text-[15px]">
-                        <li class="py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                            <span class="text-ink">Curriculum Vitae — Romén Casares Bello</span>
-                            <a href="documents/CV_Romen_Casares_Bello.pdf" download class="editorial-link text-sm">
-                                Télécharger (PDF)
-                            </a>
+                    <ul class="plain-list">
+                        <li class="doc-row">
+                            <span class="doc-title">Curriculum Vitae — Romén Casares Bello</span>
+                            <a href="./CV_2026-12-04_Rom%C3%A9n_Casares%20Bello.pdf" target="_blank" rel="noopener">Curriculum Vitae (PDF)</a>
                         </li>
-                        <li class="py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                            <span class="text-ink">Rapport de SAE — Collecte et traitement de données de satellites</span>
-                            <a href="documents/Rapport_SAE_Satellites.pdf" download class="editorial-link text-sm">
-                                Télécharger (PDF)
-                            </a>
-                        </li>
-                        <li class="py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                            <span class="text-ink">Rapport de SAE — Enquête mondiale sur le sport</span>
-                            <a href="documents/Rapport_SAE_Enquete_Sport.pdf" download class="editorial-link text-sm">
-                                Télécharger (PDF)
-                            </a>
+                        <li class="doc-row">
+                            <span class="doc-title">Rapport de SAE</span>
+                            <a href="./Rapport_finale.pdf" target="_blank" rel="noopener">Rapport de SAE (PDF)</a>
                         </li>
                     </ul>
                 </div>
             </div>
         </section>
 
-        <!-- ==================== 06 / MES PASSIONS ==================== -->
-        <section id="passions" class="py-14 sm:py-16 border-b border-rule">
-            <div class="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-6 md:gap-12 items-start">
-                <div>
-                    <h2 class="font-serif text-lg font-bold text-ink">
-                        06. Mes passions
-                    </h2>
+        <!-- ==================== 06. MES PASSIONS ==================== -->
+        <section id="passions" class="editorial-section">
+            <div class="editorial-grid">
+                <div class="section-label">
+                    <h2>06. Mes passions</h2>
                 </div>
-
-                <dl class="border-t border-rule divide-y divide-rule text-sm sm:text-[15px]">
-                    <div class="py-3.5 grid grid-cols-1 sm:grid-cols-[150px_1fr] gap-1 sm:gap-6">
-                        <dt class="font-semibold text-ink">Musique:</dt>
-                        <dd class="text-muted">Guitare et production musicale.</dd>
-                    </div>
-                    <div class="py-3.5 grid grid-cols-1 sm:grid-cols-[150px_1fr] gap-1 sm:gap-6">
-                        <dt class="font-semibold text-ink">Sport:</dt>
-                        <dd class="text-muted">Football et tennis.</dd>
-                    </div>
-                </dl>
-            </div>
-        </section>
-
-        <!-- ==================== 07 / CONTACT ==================== -->
-        <section id="contact" class="py-14 sm:py-16">
-            <div class="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-6 md:gap-12 items-start">
                 <div>
-                    <h2 class="font-serif text-lg font-bold text-ink">
-                        07. Contact
-                    </h2>
-                </div>
-
-                <div>
-                    <dl class="border-t border-rule divide-y divide-rule text-sm sm:text-[15px]">
-                        <div class="py-3.5 grid grid-cols-1 sm:grid-cols-[150px_1fr] gap-1.5 sm:gap-6 items-baseline">
-                            <dt class="font-semibold text-ink">Email:</dt>
-                            <dd class="flex flex-wrap items-center gap-x-4 gap-y-1">
-                                <a href="mailto:romencb@gmail.com" class="editorial-link">romencb@gmail.com</a>
-                                <button type="button" onclick="copyEmail()" class="text-xs text-muted hover:text-navy underline underline-offset-2 cursor-pointer">
-                                    Copier
-                                </button>
-                                <span id="copy-feedback" class="text-xs text-navy hidden" aria-live="polite">Copié.</span>
-                            </dd>
+                    <dl class="kv-list">
+                        <div class="kv-row">
+                            <dt>Musique:</dt>
+                            <dd>Guitare et production musicale.</dd>
                         </div>
-                        <div class="py-3.5 grid grid-cols-1 sm:grid-cols-[150px_1fr] gap-1.5 sm:gap-6">
-                            <dt class="font-semibold text-ink">Téléphone:</dt>
-                            <dd>
-                                <a href="tel:+34623061146" class="editorial-link">+34 623 06 11 46</a>
-                            </dd>
-                        </div>
-                        <div class="py-3.5 grid grid-cols-1 sm:grid-cols-[150px_1fr] gap-1.5 sm:gap-6">
-                            <dt class="font-semibold text-ink">LinkedIn:</dt>
-                            <dd>
-                                <a href="https://www.linkedin.com/search/results/all/?keywords=Romen%20Casares%20Bello" target="_blank" rel="noopener noreferrer" class="editorial-link">
-                                    Romen Casares Bello
-                                </a>
-                            </dd>
-                        </div>
-                        <div class="py-3.5 grid grid-cols-1 sm:grid-cols-[150px_1fr] gap-1.5 sm:gap-6">
-                            <dt class="font-semibold text-ink">Localisation:</dt>
-                            <dd class="text-muted">San Cristóbal de La Laguna, Tenerife / Carcassonne, France</dd>
+                        <div class="kv-row">
+                            <dt>Sport:</dt>
+                            <dd>Football et tennis.</dd>
                         </div>
                     </dl>
                 </div>
@@ -871,21 +788,63 @@
 
     </main>
 
-    <!-- ==================== PIED DE PAGE ==================== -->
-    <footer class="border-t border-rule mt-6">
-        <div class="max-w-editorial mx-auto px-5 sm:px-8 py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-muted">
-            <p>© 2026 Romén Casares Bello</p>
-            <a href="#top" class="hover:text-navy">Haut de page</a>
+    <!-- ==================== CONTACT & PIED DE PAGE ==================== -->
+    <footer id="contact" class="container site-footer">
+        <div class="editorial-grid">
+            <div class="section-label">
+                <h2>07. Contact</h2>
+            </div>
+            <div>
+                <dl class="kv-list">
+                    <div class="kv-row">
+                        <dt>E-mail:</dt>
+                        <dd>
+                            <a href="mailto:romencb@gmail.com">romencb@gmail.com</a>
+                            <span style="margin: 0 8px; color: var(--rule);">|</span>
+                            <button type="button" class="text-btn" onclick="copyEmail()">Copier l'e-mail</button>
+                            <span id="copy-feedback" class="copy-feedback" hidden aria-live="polite">Copié.</span>
+                        </dd>
+                    </div>
+                    <div class="kv-row">
+                        <dt>Téléphone:</dt>
+                        <dd>623 06 11 46</dd>
+                    </div>
+                    <div class="kv-row">
+                        <dt>LinkedIn:</dt>
+                        <dd>Romen Casares Bello</dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>© 2026–2027 Romén Casares Bello</span>
+            <a href="#top">Haut de page</a>
         </div>
     </footer>
 
-    <!-- Script minimal pour copier l'adresse email sans alert() -->
     <script>
+        /* Sélecteur minimal pour les 3 projets */
+        function selectProject(index) {
+            for (var i = 1; i <= 3; i++) {
+                var tab = document.getElementById('tab-' + i);
+                var panel = document.getElementById('panel-' + i);
+                var isSelected = (i === index);
+                if (tab) {
+                    tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+                }
+                if (panel) {
+                    panel.hidden = !isSelected;
+                }
+            }
+        }
+
+        /* Copie de l'adresse e-mail sans alert() */
         function copyEmail() {
-            const email = 'romencb@gmail.com';
-            const feedback = document.getElementById('copy-feedback');
+            var email = 'romencb@gmail.com';
+            var feedback = document.getElementById('copy-feedback');
             try {
-                const textarea = document.createElement('textarea');
+                var textarea = document.createElement('textarea');
                 textarea.value = email;
                 textarea.setAttribute('readonly', '');
                 textarea.style.position = 'absolute';
@@ -896,13 +855,13 @@
                 document.body.removeChild(textarea);
 
                 if (feedback) {
-                    feedback.classList.remove('hidden');
+                    feedback.hidden = false;
                     setTimeout(function () {
-                        feedback.classList.add('hidden');
+                        feedback.hidden = true;
                     }, 2500);
                 }
             } catch (err) {
-                // Repli silencieux si la copie échoue
+                /* Repli silencieux */
             }
         }
     </script>
